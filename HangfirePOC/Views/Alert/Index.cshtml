@@ -1,0 +1,18 @@
+﻿@{
+    ViewBag.Title = "Alert POC";
+}
+
+<h2>Send Alert</h2>
+
+@if (TempData["msg"] != null)
+{
+    <div style="color:green">@TempData["msg"]</div>
+}
+
+<form method="post" action="/Alert/CreateAlert">
+    <label>Message:</label>
+    <input type="text" name="message" value="Hello World!" />
+    <button type="submit">Send</button>
+</form>
+
+<p>👉 Check <a href="/hangfire">Hangfire Dashboard</a> for job progress</p>
